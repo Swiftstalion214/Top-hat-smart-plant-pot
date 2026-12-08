@@ -1,8 +1,8 @@
 # Top-hat-smart-plant-pot
-A simple top hat shaped pot for plants. Uses a capacitive soil moisture sensor V2.0 and 3 LEDs with ESP32. Based on ESPHome, so it can connect to Home Assistant. Depending on the moisture level changes the LEDs to indicate how much of it is in the soil
+A simple top hat shaped pot for plants. Uses a capacitive soil moisture sensor V2.0 and 3 LEDs with ESP32. Based on ESPHome, so it can connect to Home Assistant. Depending on the moisture level changes the LEDs to indicate how much of the water is in the soil
 ![smart-plant-put.jpg](images/smart-plant-pot.jpg)
 # Hardware requirements
-![hardware_list.png]
+![hardware_list.png](images/hardware_list_new.png)
 1. 220R Resistors X3
 2. ESP32-WROOM-32 X1
 3. Capacitive Soil Moisture Sensor V2.0 X1
