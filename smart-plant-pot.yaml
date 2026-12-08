@@ -125,6 +125,7 @@ sensor:
     icon: "mdi:lightning-bolt"
     unit_of_measurement: 'V'
     attenuation: 12db
+    internal: false
   - platform: template
     name: Moisture
     id: soil_moisture_sensor
