@@ -1,0 +1,117 @@
+views:
+  - type: sections
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading_style: title
+            icon: mdi:led-variant-on
+            heading: LEDs
+          - type: tile
+            grid_options:
+              columns: 12
+              rows: auto
+            entity: light.esp_green_led
+            name: Green
+            color: green
+            show_entity_picture: false
+            hide_state: true
+            vertical: false
+            tap_action:
+              action: none
+            icon_tap_action:
+              action: none
+            features:
+              - type: toggle
+              - type: light-brightness
+            features_position: bottom
+          - type: tile
+            grid_options:
+              rows: auto
+              columns: 12
+            entity: light.esp_yellow_led
+            name: Yellow
+            color: amber
+            hide_state: true
+            vertical: false
+            tap_action:
+              action: none
+            icon_tap_action:
+              action: none
+            features:
+              - type: toggle
+              - type: light-brightness
+            features_position: bottom
+          - type: tile
+            grid_options:
+              rows: auto
+              columns: 12
+            entity: light.esp_red_led
+            name: Red
+            color: red
+            hide_state: true
+            vertical: false
+            tap_action:
+              action: none
+            icon_tap_action:
+              action: none
+            features:
+              - type: toggle
+              - type: light-brightness
+            features_position: bottom
+        column_span: 1
+      - type: grid
+        cards:
+          - type: heading
+            icon: mdi:water
+            heading_style: title
+            heading: Moisture
+          - type: gauge
+            entity: sensor.spalnia_umnyi_gorshok_moisture
+            needle: true
+            name: Moisture level
+            segments:
+              - from: 0
+                color: pink
+              - from: 20
+                color: red
+              - from: 30
+                color: amber
+              - from: 70
+                color: green
+          - type: heading
+            icon: mdi:calculator-variant
+            heading_style: title
+            heading: Logic
+          - show_name: true
+            show_icon: true
+            type: button
+            entity: button.spalnia_umnyi_gorshok_restore_logic
+            grid_options:
+              columns: 12
+              rows: 3
+            icon: mdi:calculator-variant-outline
+            name: Restore logic
+            tap_action:
+              action: toggle
+            show_state: false
+            hold_action:
+              action: none
+          - type: markdown
+            content: '**Restore logic** - turn on the needed LED based on moisture level'
+            grid_options:
+              columns: 24
+              rows: auto
+      - type: grid
+        cards: []
+        column_span: 2
+    max_columns: 2
+    cards: []
+    badges: []
+    header:
+      card:
+        type: markdown
+        text_only: true
+        content: '# Smart plant pot'
+    dense_section_placement: false
+    title: Smart plant pot
