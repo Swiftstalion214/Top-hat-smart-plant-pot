@@ -13,15 +13,31 @@ A simple top hat shaped pot for plants. Uses a capacitive soil moisture sensor V
 8. M2 nuts X2
 9. Jumper wires X10 (Can use any other wires for DIY)
 # Wiring
-[Insert schematic here]
+![wiring.png](images/wiring.png)
+In stock yaml: 
+
+connect green LED to pin 18
+
+yellow LED to pin 17(TX2)
+
+red LED to pin 25
+
+sensor's VCC to 3.3V
+
+GND to GND
+
+AOUT to pin 36(VP)
+
+You can change the pins, but make sure that the pins you chose will work for what you're planning and don't forget to change them in yaml
+
 Do note, you will probably have to solder all 3 ground wires together, since there's not enough ground for all the wires and it's unlikely you can fit all 3 in 1 pin. So if you're using jumper wires, it's suggested to merge 4 wires. 3 grounds + 1 wire to solder to the GND pin on your esp32
 # 3D Model
 ![3d_print_info.png](images/3d_model_info.png)
 **DON'T FORGET TO ENABLE THE SUPPORTS**
 
-Overall the print should consume around 207 grams of plastic and take 8 hours to print(heavily depends on the printer). The model contains a little enclosure where you have to insert your esp32 in, and pin headers pointing up, insert it into the main print. There should be little walls that enclosure will snap on, holding your microcontroller in place. You should solder your pin connecting wires first and push them through the holes in the enclosure, then snap it in place, otherwise it will be really hard to solder the wires without melting the plastic
+Comes in .obj file type, so the correct colors should pop right up(as long as you also include obj.mtl file). Overall the print should consume around 207 grams of plastic and take 8 hours to print(heavily depends on the printer). The model contains a little enclosure where you have to insert your esp32 in, and pin headers pointing up, insert it into the main print. There should be little walls that enclosure will snap on, holding your microcontroller in place. You should solder your pin connecting wires first and push them through the holes in the enclosure, then snap it in place, otherwise it will be really hard to solder the wires without melting the plastic. After you're done, insert green LED in the top hole, yellow in middle, red in the bottom then take the second model part and push the sensor's cable through it, connect sensor cables to jumper wires you soldered, then insert second model part into main model part, align the holes on them and push a bolt through them, then screw the nut on it and you're done :D Now take a small jar, add soil in it and put your plant in it, insert the sensor into the soil. **Don't do it without a jar, the prints are not designed to be watertight! The water might leak and shortcircuit your esp32!**
 # Code
-The code is fairly easy to read, but note that in raw state it comes with voltage sensor. Use it to measure the dry and wet state of the soil, it'll be your minimum and maximum(or ideally, tweak it to your plant's needs). After you're done, you can set your voltage values and this piece of code and set hide_voltage_sensor to true if you wanna hide it:
+The code is fairly easy to read, but do note that in raw state it comes with voltage sensor. Use it to measure the dry and wet state of the soil, it'll be your minimum and maximum(or ideally, tweak it to your plant's needs). After you're done, you can set your voltage values and this piece of code and set hide_voltage_sensor to true if you wanna hide it:
 
 ![substitutions_code_part.png](images/substitutions_code_part.png)
 
@@ -41,3 +57,5 @@ You can also install a custom dashboard for the device, just copy the contents o
 @PLAUK on Makerworld for the esp32 enclosure (https://makerworld.com/ru/models/186291-esp32-wroom-32-usb-c-box-with-lid#profileId-205082)
 
 SmartHomeScene for the filter on the soil moisture sensor(https://smarthomescene.com/diy/diy-capacitive-soil-moisture-sensor-v1-2-with-esphome/)
+
+Last Minute Engineers for esp32 and sensor's pictures + pinouts(https://lastminuteengineers.com/esp32-pinout-reference/ and https://lastminuteengineers.com/capacitive-soil-moisture-sensor-arduino/)
