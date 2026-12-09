@@ -21,13 +21,23 @@ Do note, you will probably have to solder all 3 ground wires together, since the
 
 Overall the print should consume around 207 grams of plastic and take 8 hours to print(heavily depends on the printer). The model contains a little enclosure where you have to insert your esp32 in, and pin headers pointing up, insert it into the main print. There should be little walls that enclosure will snap on, holding your microcontroller in place. You should solder your pin connecting wires first and push them through the holes in the enclosure, then snap it in place, otherwise it will be really hard to solder the wires without melting the plastic
 # Code
-The code is fairly easy to read, but note that in raw state it comes with voltage sensor. Use it to measure the dry and wet state of the soil, it'll be your minimum and maximum(ideally, instead of using absolute minimum and maximum, tweak it to your plant needs, like max being the recommended amount of water that the plant can take, while min is when the water is not enough for the plant to survive). After you're done, you can set "internal: true" to hide the sensor, then isert your values into this piece of code:
+The code is fairly easy to read, but note that in raw state it comes with voltage sensor. Use it to measure the dry and wet state of the soil, it'll be your minimum and maximum(or ideally, tweak it to your plant's needs). After you're done, you can set your voltage values and this piece of code and set hide_voltage_sensor to true if you wanna hide it:
 
-![filter_code_part.png](images/filter_code_part.png)
+![substitutions_code_part.png](images/substitutions_code_part.png)
+
+Currently the pot behaves on these percetages:
+
+Above 70% --> Green LED ON
+
+Below 70% but above 30% --> Yellow LED ON
+
+Below 30% but above 20% --> Red LED ON
+
+Below 20% ---> Red LED ON + Blinking effect
 # Dashboard
 ![dashboard.png](images/dashboard.png)
 You can also install a custom dashboard for the device, just copy the contents of the dashboard.yaml into text editor of your panel in Home Assistant. It's a litte too small for the big monitor, so it's recommended to use it on something like a tablet or just a small screen. It provides a nice overview of the moisture while also giving controls of the LEDs. Also includes a "Restore logic" button, which sets the correct LED that represents the current moisture and turns off the rest. Useful if you were playing around with the lights and just want to quickly set it to the state the device is supposed to be in.
 # Special thanks and credits
-@PLAUK on Makerworld for the esps32 enclosure (https://makerworld.com/ru/models/186291-esp32-wroom-32-usb-c-box-with-lid#profileId-205082)
+@PLAUK on Makerworld for the esp32 enclosure (https://makerworld.com/ru/models/186291-esp32-wroom-32-usb-c-box-with-lid#profileId-205082)
 
 SmartHomeScene for the filter on the soil moisture sensor(https://smarthomescene.com/diy/diy-capacitive-soil-moisture-sensor-v1-2-with-esphome/)
