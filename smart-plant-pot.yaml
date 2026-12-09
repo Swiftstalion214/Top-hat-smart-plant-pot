@@ -1,6 +1,9 @@
 # Board: Generic ESP32 Board (Generic)
 # Definition: definitions/boards/generic-esp32/manifest.yaml
-
+substitutions:
+  dry_voltage: '2.68' #replace with your voltage when dry
+  wet_voltage: '1.05' # replace with your voltage when wet
+  hide_voltage_sensor: 'false' #true to hide the sensor/false to keep it visible
 esphome:
   name: smart-plant-pot
   friendly_name: Smart plant pot
@@ -116,8 +119,8 @@ light:
 
 sensor:
   - platform: adc
-    pin: 36
-    name: Raw voltage
+    pin: GPIO36
+    name: "Raw voltage"
     id:  raw_voltage_sensor
     accuracy_decimals: 3
     device_class: voltage
@@ -125,9 +128,9 @@ sensor:
     icon: "mdi:lightning-bolt"
     unit_of_measurement: 'V'
     attenuation: 12db
-    internal: false
+    internal: ${hide_voltage_sensor}
   - platform: template
-    name: Moisture
+    name: "Moisture"
     id: soil_moisture_sensor
     device_class: moisture
     update_interval: 1s
@@ -144,9 +147,9 @@ sensor:
       # Calibrate the sensor with your own measured values
       - calibrate_linear:
           # Dry voltage (high value) -> 0%
-          - 2.68 -> 0.0
+          - ${dry_voltage} -> 0.0
           # Wet voltage (low value) -> 100%
-          - 1.05 -> 100.0
+          - ${wet_voltage} -> 100.0
       # Ensure the final output is clamped to the 0-100% range
       - clamp:
           min_value: 0
@@ -194,22 +197,15 @@ script:
     then:
       - if:
           condition:
-            lambda: 'return id(soil_moisture_sensor).state < 20;'
+            lambda: 'return id(soil_moisture_sensor).state > 70;'
           then:
-            - light.turn_on:
-                id: 'red_led_light'
-                effect: blinking
-      - if:
-          condition:
-            lambda: 'return id(soil_moisture_sensor).state < 30 && id(soil_moisture_sensor).state > 20;'
-          then:
-            - light.turn_off:
+            - light.turn_on: 
                 id: 'green_led_light'
+                effect: none
             - light.turn_off: 
                 id: 'yellow_led_light'
-            - light.turn_on: 
+            - light.turn_off:
                 id: 'red_led_light'
-                effect: none
       - if:
           condition:
             lambda: 'return id(soil_moisture_sensor).state < 70 && id(soil_moisture_sensor).state > 30;'
@@ -223,15 +219,24 @@ script:
                 id: 'red_led_light'
       - if:
           condition:
-            lambda: 'return id(soil_moisture_sensor).state > 70;'
+            lambda: 'return id(soil_moisture_sensor).state < 30 && id(soil_moisture_sensor).state > 20;'
           then:
-            - light.turn_on: 
+            - light.turn_off:
                 id: 'green_led_light'
-                effect: none
             - light.turn_off: 
                 id: 'yellow_led_light'
-            - light.turn_off:
+            - light.turn_on: 
                 id: 'red_led_light'
+                effect: none
+      - if:
+          condition:
+            lambda: 'return id(soil_moisture_sensor).state < 20;'
+          then:
+            - light.turn_on:
+                id: 'red_led_light'
+                effect: blinking
+      
+      
             
 button:
   - platform: template
@@ -242,5 +247,8 @@ button:
         - script.execute:
             id: 'restore_logic_script'
         
+
+
+
 
 
